@@ -1,0 +1,21 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+char** fizzBuzz(int n, int* returnSize) {
+    char** answer = malloc(n * sizeof(char*));
+    *returnSize = n;
+    for(int i = 0; i < n; i++)
+    {
+        int num = i + 1;
+        answer[i] = malloc(20 * sizeof(char*));
+        if(num % 3 == 0 && num % 5 == 0)
+        {sprintf(answer[i], "FizzBuzz");}
+        else if(num %3 == 0)
+        {sprintf(answer[i], "Fizz");}
+        else if(num %5 == 0)
+        {sprintf(answer[i], "Buzz");}
+        else
+        {sprintf(answer[i], "%d", num);}
+    }
+    return answer;
+}
